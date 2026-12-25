@@ -2,6 +2,11 @@
 
 **India AI Open — Round 2 (AI Engineer Build)**
 
+> **Live App:** [https://twiggy-genie-7zse.onrender.com](https://twiggy-genie-7zse.onrender.com)  
+> **Remote MCP Endpoint:** `https://twiggy-genie-7zse.onrender.com/mcp` *(Streamable HTTP, Bearer auth)*  
+> **Eval Token Contract:** `POST https://twiggy-genie-7zse.onrender.com/api/eval/token`  
+> **Health & DB Readiness:** [`/healthz`](https://twiggy-genie-7zse.onrender.com/healthz) · [`/readyz`](https://twiggy-genie-7zse.onrender.com/readyz) *(live `supabase_postgresql` — 120 restaurants, 3,000 dishes)*
+
 Twiggy Genie is a full-stack, safety-first AI food-ordering platform built with:
 
 | Layer | Technology |
@@ -13,7 +18,7 @@ Twiggy Genie is a full-stack, safety-first AI food-ordering platform built with:
 | **Agent Framework** | **LangGraph** (`StateGraph`) |
 | **LLM** | **Gemini** (`langchain-google-genai`) *(zero-key Hinglish/English fallback included)* |
 | **Authentication** | **Supabase Auth** JWT verification + hashed opaque Bearer tokens |
-| **Deployment** | **Vercel** (Frontend) + **Render** (Backend & `/mcp`) |
+| **Deployment** | **Render** (Unified Docker single-URL serving React + FastAPI + `/mcp`) *(Vercel config also included)* |
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for system diagrams, confirmation-ID rationale, ask-vs-act policy, and eval failure walkthrough.
 
