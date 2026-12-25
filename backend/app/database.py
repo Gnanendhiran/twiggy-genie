@@ -373,6 +373,9 @@ def row_to_user(row) -> dict[str, Any] | None:
 
 
 def public_user(user: dict[str, Any]) -> dict[str, Any]:
+    from .safety import find_unknown_allergens
+
+    allergens = user.get("allergens", [])
     return {
         "id": user["id"],
         "name": user["name"],
@@ -382,7 +385,8 @@ def public_user(user: dict[str, Any]) -> dict[str, Any]:
         "lat": user["lat"],
         "lng": user["lng"],
         "diet": user["diet"],
-        "allergens": user.get("allergens", []),
+        "allergens": allergens,
+        "unknown_allergens": find_unknown_allergens(allergens),
         "budget": user.get("budget"),
         "created_at": user["created_at"],
         "updated_at": user["updated_at"],

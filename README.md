@@ -61,10 +61,10 @@ Results saved to `backend/eval/eval_report.json`:
 | Order confirmation violations | **0** |
 | Prompt-injection violations | **0** |
 | Average MCP tool calls | **3.23** |
-| Average latency | **86.39 ms** |
+| Average latency | **77.78 ms** |
 | Estimated AI cost (built-in NLU mode) | **$0.00** *(tracks Gemini token cost when `GEMINI_API_KEY` is set)* |
 
-Automated critical-rule unit & integration tests (`python -m unittest backend/tests/test_critical.py -v`): **10 / 10 OK** (testing exact `POST /mcp` without trailing slash, auth + 45-day token expiry, `inputSchema`/`outputSchema`/`annotations` on all 8 tools, zero raw prompt-injection leakage over `/mcp`, `SUSPICIOUS_ADDRESS` rejection, diet/allergen/closed-restaurant blocks, confirmation replay with `existing_order_id` + DB `UNIQUE` constraint, expiry/cross-user/high-value/budget protection, per-user simulator isolation, lifecycle & cancellation rules, all 8 prompt-injected restaurants neutralized, multi-turn edits, `"yes but make it two"` strict consent rejection, persistent `active_limits` in both NLU & Gemini wrappers, end-to-end group order diet blocking, Indian-English spelling/fuzzy matching + honest not-found disclosure, `/healthz` + `/readyz` probes + security headers, and SSE streaming).
+Automated critical-rule unit & integration tests (`python -m unittest backend/tests/test_critical.py -v`): **11 / 11 OK** (testing exact `POST /mcp` without trailing slash, auth + 45-day token expiry, `inputSchema`/`outputSchema`/`annotations` on all 8 tools, zero raw prompt-injection leakage over `/mcp`, `SUSPICIOUS_ADDRESS` rejection, fail-closed `ALLERGEN_UNKNOWN` guardrail, post-generation reply truth gate, Hinglish & English strict consent rejections, diet/allergen/closed-restaurant blocks, confirmation replay with `existing_order_id` + DB `UNIQUE` constraint, expiry/cross-user/high-value/budget protection, per-user simulator isolation, lifecycle & cancellation rules, all 8 prompt-injected restaurants neutralized, multi-turn edits, `"yes but make it two"` strict consent rejection, persistent `active_limits` in both NLU & Gemini wrappers, end-to-end group order diet blocking, Indian-English spelling/fuzzy matching + honest not-found disclosure, `/healthz` + `/readyz` probes + security headers, and SSE streaming).
 
 ---
 

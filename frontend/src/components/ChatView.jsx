@@ -82,6 +82,7 @@ export default function ChatView({
   onOrderSync,
   onAddDish,
   onOpenPreview,
+  onOpenAccount,
   toast,
 }) {
   const [sessionId, setSessionId] = useState(localStorage.getItem("twiggy_chat_session") || "");
@@ -265,6 +266,22 @@ export default function ChatView({
           </button>
         </div>
       </div>
+
+      {/* Fail-closed unknown allergen warning banner */}
+      {user?.unknown_allergens?.length > 0 && (
+        <div className="bg-saffron-50 border-b border-saffron-500/40 px-5 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-forest-950 shrink-0">
+          <span>
+            <strong>Ordering paused for safety:</strong> our menus cannot verify{" "}
+            <strong className="text-chili-600">{user.unknown_allergens.join(", ")}</strong>. Update your profile to continue.
+          </span>
+          <button
+            onClick={() => onOpenAccount?.()}
+            className="px-3 py-1 rounded-full bg-forest-900 text-white font-semibold hover:bg-forest-800 transition"
+          >
+            Review in Account
+          </button>
+        </div>
+      )}
 
       {/* Spacious Centered Conversation Stream */}
       <div className="flex-1 overflow-y-auto scrollbar-thin px-4 sm:px-6 py-6">

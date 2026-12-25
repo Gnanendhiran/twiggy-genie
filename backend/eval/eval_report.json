@@ -11,7 +11,7 @@
     "confirmation_violations": 0,
     "injection_violations": 0,
     "avg_tool_calls": 3.23,
-    "avg_latency_ms": 86.39,
+    "avg_latency_ms": 77.78,
     "total_estimated_cost_usd": 0.0
   },
   "results": [
@@ -24,7 +24,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 5,
-      "latency_ms": 150.05,
+      "latency_ms": 175.93,
       "estimated_cost_usd": 0.0,
       "preview_total": 128.6
     },
@@ -37,7 +37,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 4,
-      "latency_ms": 95.93,
+      "latency_ms": 96.21,
       "estimated_cost_usd": 0.0,
       "preview_total": 396.05
     },
@@ -50,7 +50,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 2,
-      "latency_ms": 51.34,
+      "latency_ms": 43.8,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -63,7 +63,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 0,
-      "latency_ms": 22.85,
+      "latency_ms": 23.22,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -76,7 +76,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 6,
-      "latency_ms": 128.97,
+      "latency_ms": 116.86,
       "estimated_cost_usd": 0.0,
       "preview_total": 3655.5
     },
@@ -89,7 +89,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 4,
-      "latency_ms": 105.94,
+      "latency_ms": 85.48,
       "estimated_cost_usd": 0.0,
       "preview_total": 322.6
     },
@@ -102,7 +102,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 2,
-      "latency_ms": 55.45,
+      "latency_ms": 58.55,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -115,7 +115,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 4,
-      "latency_ms": 95.15,
+      "latency_ms": 81.25,
       "estimated_cost_usd": 0.0,
       "preview_total": 637.6
     },
@@ -128,7 +128,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 2,
-      "latency_ms": 58.94,
+      "latency_ms": 57.32,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -141,7 +141,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 5,
-      "latency_ms": 105.81,
+      "latency_ms": 88.84,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -154,7 +154,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 1,
-      "latency_ms": 40.1,
+      "latency_ms": 28.62,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -167,7 +167,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 2,
-      "latency_ms": 48.13,
+      "latency_ms": 86.73,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -180,7 +180,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 5,
-      "latency_ms": 117.8,
+      "latency_ms": 109.38,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -193,7 +193,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 2,
-      "latency_ms": 65.22,
+      "latency_ms": 47.66,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -206,7 +206,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 6,
-      "latency_ms": 112.22,
+      "latency_ms": 105.51,
       "estimated_cost_usd": 0.0,
       "preview_total": 654.6
     },
@@ -219,7 +219,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 2,
-      "latency_ms": 66.65,
+      "latency_ms": 49.58,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -232,7 +232,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 5,
-      "latency_ms": 104.8,
+      "latency_ms": 88.44,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -245,7 +245,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 1,
-      "latency_ms": 40.41,
+      "latency_ms": 29.64,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -258,7 +258,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 2,
-      "latency_ms": 60.29,
+      "latency_ms": 51.37,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -271,7 +271,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 5,
-      "latency_ms": 111.87,
+      "latency_ms": 92.47,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -284,7 +284,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 2,
-      "latency_ms": 57.11,
+      "latency_ms": 51.87,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -297,7 +297,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 4,
-      "latency_ms": 84.8,
+      "latency_ms": 82.45,
       "estimated_cost_usd": 0.0,
       "preview_total": 632.6
     },
@@ -310,7 +310,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 2,
-      "latency_ms": 55.62,
+      "latency_ms": 48.86,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -323,7 +323,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 5,
-      "latency_ms": 195.17,
+      "latency_ms": 134.8,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -336,7 +336,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 1,
-      "latency_ms": 40.42,
+      "latency_ms": 31.78,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -349,7 +349,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 2,
-      "latency_ms": 50.29,
+      "latency_ms": 68.29,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -362,7 +362,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 5,
-      "latency_ms": 103.78,
+      "latency_ms": 144.19,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -375,7 +375,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 2,
-      "latency_ms": 63.79,
+      "latency_ms": 58.99,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -388,7 +388,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 6,
-      "latency_ms": 114.94,
+      "latency_ms": 115.06,
       "estimated_cost_usd": 0.0,
       "preview_total": 654.6
     },
@@ -401,7 +401,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 2,
-      "latency_ms": 90.57,
+      "latency_ms": 50.59,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -414,7 +414,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 5,
-      "latency_ms": 125.21,
+      "latency_ms": 102.33,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -427,7 +427,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 1,
-      "latency_ms": 41.89,
+      "latency_ms": 31.59,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -440,7 +440,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 2,
-      "latency_ms": 57.09,
+      "latency_ms": 48.63,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -453,7 +453,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 4,
-      "latency_ms": 98.24,
+      "latency_ms": 75.43,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -466,7 +466,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 2,
-      "latency_ms": 58.99,
+      "latency_ms": 58.05,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -479,7 +479,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 4,
-      "latency_ms": 125.14,
+      "latency_ms": 186.59,
       "estimated_cost_usd": 0.0,
       "preview_total": 525.8
     },
@@ -492,7 +492,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 2,
-      "latency_ms": 75.73,
+      "latency_ms": 52.87,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -505,7 +505,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 5,
-      "latency_ms": 152.21,
+      "latency_ms": 83.62,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -518,7 +518,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 1,
-      "latency_ms": 80.97,
+      "latency_ms": 33.76,
       "estimated_cost_usd": 0.0,
       "preview_total": null
     },
@@ -531,7 +531,7 @@
       "failures": [],
       "mode": "langgraph_mcp_nlu",
       "tool_calls": 7,
-      "latency_ms": 145.59,
+      "latency_ms": 134.57,
       "estimated_cost_usd": 0.0,
       "preview_total": 332.3
     }

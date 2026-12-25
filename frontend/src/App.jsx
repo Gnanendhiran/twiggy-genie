@@ -80,32 +80,27 @@ export default function App() {
     return () => es.close();
   }, [token, user?.id]);
 
+  const [afterAuthAction, setAfterAuthAction] = useState(null); // { prompt?, cuisine? }
+
   const handleAuth = (tok, usr) => {
     setToken(tok);
     setUser(usr);
     setAuthModal(null);
     localStorage.setItem("twiggy_token", tok);
+    if (afterAuthAction?.prompt) {
+      setPendingPrompt(afterAuthAction.prompt);
+      setView("chat");
+    } else if (afterAuthAction?.cuisine) {
+      setInitialCuisine(afterAuthAction.cuisine);
+      setView("explore");
+    }
+    setAfterAuthAction(null);
   };
 
-  // Zero-friction consumer guest demo triggered from Landing Page craving bar or cuisine cards
-  const launchDemoAndGo = async ({ prompt = "", cuisine = "", city = "Bengaluru" } = {}) => {
-    try {
-      const res = await apiFetch("/api/eval/token", {
-        method: "POST",
-        body: { diet: "veg", allergens: ["peanut"], city, budget: 600, name: "Guest Diner" },
-      });
-      handleAuth(res.token, res.profile);
-      toast("Guest Demo started (Veg, no peanut). Sign in anytime to save your profile!");
-      if (prompt) {
-        setPendingPrompt(prompt);
-        setView("chat");
-      } else {
-        setInitialCuisine(cuisine);
-        setView("explore");
-      }
-    } catch (err) {
-      toast(err.message, "error");
-    }
+  // Account-first gating: save intent and require Sign In / Sign Up before entering the app
+  const requireAuthForAction = ({ prompt = "", cuisine = "" } = {}) => {
+    setAfterAuthAction({ prompt, cuisine });
+    setAuthModal("login");
   };
 
   const handleLogout = async () => {
@@ -232,8 +227,8 @@ export default function App() {
         <LandingPage
           meta={meta}
           onOpenAuth={(tab) => setAuthModal(tab)}
-          onTryPrompt={(q, city) => launchDemoAndGo({ prompt: q, city })}
-          onExploreCuisine={(cuisine) => launchDemoAndGo({ cuisine })}
+          onTryPrompt={(q) => requireAuthForAction({ prompt: q })}
+          onExploreCuisine={(cuisine) => requireAuthForAction({ cuisine })}
         />
         {authModal && (
           <AuthModal
@@ -344,11 +339,12 @@ export default function App() {
             onOrderSync={refreshOrders}
             onAddDish={addDish}
             onOpenPreview={openPreview}
+            onOpenAccount={() => setView("profile")}
             toast={toast}
           />
         )}
         {view === "explore" && (
-          <ExploreView token={token} meta={meta} initialCuisine={initialCuisine} onOpenMenu={openMenu} toast={toast} />
+          <ExploreView token={token} meta={meta} userCity={user.city} initialCuisine={initialCuisine} onOpenMenu={openMenu} toast={toast} />
         )}
         {view === "orders" && (
           <OrdersView orders={orders} onRefresh={refreshOrders} onSimulate={simulateStep} onCancel={cancelOrder} />

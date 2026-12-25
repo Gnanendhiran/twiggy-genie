@@ -118,7 +118,7 @@ export default function LandingPage({ meta, onOpenAuth, onTryPrompt, onExploreCu
           </div>
 
           <p className="text-xs text-slate-500">
-            Instant demo access — no sign-up required. No real money or food is dispatched.
+            Free account required — keeps your diet, allergies, cart, and orders private. Demo login available inside Sign In.
           </p>
         </div>
 

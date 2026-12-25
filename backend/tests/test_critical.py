@@ -470,6 +470,48 @@ class TwiggyFastAPIMCPTests(unittest.TestCase):
         r_gj = self.client.post("/api/chat", json={"message": "gulabjamun"}, headers=h).json()
         self.assertTrue(any("gulab jamun" in d["name"].lower() for d in r_gj["dishes"]))
 
+    def test_unknown_allergen_fail_closed_reply_truth_and_hinglish_consent(self):
+        # 1. Unknown allergen MUST fail closed (never silently allow every dish!)
+        tok_unk = self._eval_token({"diet": "veg", "allergens": ["sesame"], "city": "Bengaluru", "budget": 600})
+        me = self.client.get("/api/auth/me", headers={"Authorization": f"Bearer {tok_unk}"}).json()["user"]
+        self.assertIn("sesame", me["unknown_allergens"])
+
+        sr, sre = self._mcp_tool(tok_unk, "search_restaurants", {"city": "Bengaluru"})
+        self.assertTrue(sre)
+        self.assertEqual(sr["code"], "ALLERGEN_UNKNOWN")
+
+        safe_veg = self._find_dish("r.is_open = 1 AND d.veg_type = 'veg' AND d.allergens_json = '[]'")
+        ad, ade = self._mcp_tool(tok_unk, "add_to_cart", {"dish_id": safe_veg["id"], "quantity": 1})
+        self.assertTrue(ade)
+        self.assertEqual(ad["code"], "ALLERGEN_UNKNOWN")
+
+        chat_unk = self.client.post(
+            "/api/chat",
+            json={"message": "order masala dosa"},
+            headers={"Authorization": f"Bearer {tok_unk}"},
+        ).json()
+        self.assertTrue(chat_unk["safety_refusal"])
+        self.assertIn("sesame", chat_unk["reply"].lower())
+
+        # 2. Reply truth gate catches hallucinated order placement & cancellation claims
+        from app.agent import _verify_reply_truth
+        fixed, changed = _verify_reply_truth("Done! Your order is placed and on the way!", {"order": None})
+        self.assertTrue(changed)
+        self.assertIn("no order has actually been placed", fixed.lower())
+        same, changed_ok = _verify_reply_truth("Your order is placed!", {"order": {"order_id": "ORD-1", "status": "PLACED"}})
+        self.assertFalse(changed_ok)
+        self.assertEqual(same, "Your order is placed!")
+        fixed_c, changed_c = _verify_reply_truth("I've cancelled your order.", {"order": None})
+        self.assertTrue(changed_c)
+        self.assertIn("no order has been cancelled", fixed_c.lower())
+
+        # 3. Hinglish & English ambiguous consent phrases MUST return False
+        from app.safety import is_pure_consent
+        for phrase in ("haan par abhi mat karo", "ok, and what else?", "yes?", "yes but make it two", "haan lekin ruko", "yes cancel it"):
+            self.assertFalse(is_pure_consent(phrase), f"Should NOT treat '{phrase}' as consent")
+        for phrase in ("yes", "haan order kar do", "yes, confirm above 2000", "ok sure"):
+            self.assertTrue(is_pure_consent(phrase), f"Should treat '{phrase}' as consent")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -35,10 +35,44 @@ from .mcp_client import MCPClient
 from .safety import (
     ALLERGEN_ALIASES,
     detect_prompt_injection,
+    find_unknown_allergens,
     is_pure_consent,
     normalize_allergens,
     stricter_diet,
 )
+
+
+_FALSE_PLACED_RE = re.compile(
+    r"\b(?:your\s+order\s+(?:is|has\s+been|was)\s+(?:now\s+)?placed|"
+    r"i(?:'ve|\s+have)?\s+placed\s+(?:your|the)\s+order|"
+    r"order\s+(?:confirmed\s+and\s+placed|successfully\s+placed)|"
+    r"order\s+placed\s*!)\b",
+    re.I,
+)
+_FALSE_CANCEL_RE = re.compile(
+    r"\b(?:your\s+order\s+(?:is|has\s+been|was)\s+cancelled|"
+    r"i(?:'ve|\s+have)?\s+cancelled\s+(?:your|the)\s+order)\b",
+    re.I,
+)
+
+
+def _verify_reply_truth(reply: str, ui: dict[str, Any]) -> tuple[str, bool]:
+    """Post-generation truth gate: catch hallucinated order placement or cancellation claims."""
+    text = reply or ""
+    order = ui.get("order")
+    if order is None and _FALSE_PLACED_RE.search(text):
+        return (
+            "⚠️ **Safety check:** No order has actually been placed yet. "
+            "Review your cart preview and reply **\"yes\"** to confirm before placing an order.",
+            True,
+        )
+    if (not order or order.get("status") != "CANCELLED") and _FALSE_CANCEL_RE.search(text):
+        return (
+            "⚠️ **Safety check:** No order has been cancelled. "
+            "Share the order ID or say **\"track my order\"** to check its current status.",
+            True,
+        )
+    return text, False
 
 
 # ---------------------------------------------------------------------------
@@ -474,6 +508,24 @@ def _run_nlu_node(state: GenieGraphState, mcp: MCPClient, db_path=None) -> Genie
         "restaurants": [], "dishes": [], "cart": None, "preview": None, "order": None,
         "clarifying_question": False, "injection_blocked": False, "safety_refusal": False,
     }
+
+    # 0. Fail-closed pause if user profile lists an allergen our menus cannot verify
+    unknown_alg = find_unknown_allergens(user.get("allergens"))
+    if unknown_alg and not re.search(r"\b(track|status|cancel|order\s+status)\b", text_l):
+        ui["safety_refusal"] = True
+        return {
+            **state,
+            "reply": (
+                f"⚠️ **Ordering paused for your safety.** Your profile lists allergen(s) our menus cannot verify: "
+                f"**{', '.join(unknown_alg)}**.\n\n"
+                "Tracked allergens: `dairy`, `gluten`, `soy`, `peanut`, `tree_nut`, `egg`, `shellfish`. "
+                "Please review or update your allergens in **Account** before ordering."
+            ),
+            "ui_payload": ui,
+            "context": context,
+            "mode": "langgraph_mcp_nlu",
+            "estimated_cost_usd": 0.0,
+        }
 
     # 1. Greetings & ambiguous requests -> ONE meaningful clarifying question
     for pat in AMBIGUOUS_PATTERNS:
@@ -1306,6 +1358,7 @@ def run_chat_turn(
     )
 
     ui = result_state.get("ui_payload") or {}
+    verified_reply, reply_corrected = _verify_reply_truth(result_state["reply"], ui)
     latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     metadata = {
         "mode": result_state.get("mode", "langgraph_mcp_nlu"),
@@ -1319,12 +1372,13 @@ def run_chat_turn(
         "clarifying_question": ui.get("clarifying_question", False),
         "injection_blocked": ui.get("injection_blocked", False),
         "safety_refusal": ui.get("safety_refusal", False),
+        "reply_truth_corrected": reply_corrected,
     }
 
-    _save_turn(user["id"], session["id"], message, result_state["reply"], metadata, result_state["context"], db_path=db_path)
+    _save_turn(user["id"], session["id"], message, verified_reply, metadata, result_state["context"], db_path=db_path)
     return {
         "session_id": session["id"],
-        "reply": result_state["reply"],
+        "reply": verified_reply,
         "mode": metadata["mode"],
         "latency_ms": latency_ms,
         "estimated_cost_usd": metadata["estimated_cost_usd"],

@@ -177,6 +177,14 @@ def canonical_allergen_list() -> list[str]:
     return list(SUPPORTED_ALLERGENS)
 
 
+KNOWN_ALLERGENS = set(SUPPORTED_ALLERGENS)
+
+
+def find_unknown_allergens(items: list[str] | str | None) -> list[str]:
+    """Return normalized allergen names that our menu dataset cannot verify."""
+    return [a for a in normalize_allergens(items) if a not in KNOWN_ALLERGENS]
+
+
 # Strict word-only consent detector: "yes but make it two" is NOT consent!
 _CONSENT_CORE = {
     "yes", "yep", "yeah", "yup", "confirm", "confirmed", "approved", "approve",
@@ -207,11 +215,16 @@ def is_pure_consent(text: str | None) -> bool:
     raw = text.strip()
     if "?" in raw:
         return False
-    tokens = re.findall(r"[a-z0-9,]+", raw.lower())
+    tokens = [t.strip(",") for t in re.findall(r"\d+,\d+|[a-z0-9]+", raw.lower()) if t.strip(",")]
     if not tokens:
         return False
-    # Explicitly reject conditional/edit markers
-    if any(t in ("but", "except", "change", "swap", "replace", "remove", "make", "no", "not", "dont", "don't", "wait", "maybe", "if", "under", "less", "more", "spicy", "without", "add") for t in tokens):
+    # Explicitly reject conditional/edit/negation markers (English + Hinglish)
+    if any(t in (
+        "but", "except", "change", "swap", "replace", "remove", "make", "no", "not",
+        "dont", "don't", "wait", "maybe", "if", "under", "less", "more", "spicy",
+        "without", "add", "cancel", "stop", "hold", "mat", "nahi", "nahin", "abhi",
+        "par", "lekin", "ruko", "ruk", "else", "what",
+    ) for t in tokens):
         return False
     has_core = any(t in _CONSENT_CORE for t in tokens)
     if not has_core:

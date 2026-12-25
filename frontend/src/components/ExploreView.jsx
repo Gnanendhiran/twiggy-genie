@@ -3,13 +3,13 @@ import { Clock, MapPin, Search, ShieldCheck, Sparkles, Star } from "lucide-react
 import { apiFetch } from "../lib/api";
 import DishPhoto, { CUISINE_LIST } from "./DishPhoto";
 
-export default function ExploreView({ token, meta, initialCuisine = "", onOpenMenu, toast }) {
+export default function ExploreView({ token, meta, userCity = "Bengaluru", initialCuisine = "", onOpenMenu, toast }) {
   const [restaurants, setRestaurants] = useState([]);
   const [suggestions, setSuggestions] = useState(null);
   const [loading, setLoading] = useState(false);
 
   const [query, setQuery] = useState("");
-  const [city, setCity] = useState("all");
+  const [city, setCity] = useState(userCity || "Bengaluru");
   const [cuisine, setCuisine] = useState(initialCuisine);
   const [maxPrice, setMaxPrice] = useState("");
   const [maxEta, setMaxEta] = useState("");
