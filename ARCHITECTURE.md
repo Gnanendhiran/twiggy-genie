@@ -34,7 +34,7 @@ flowchart TD
     User -.->|Sign in / up| SBAuth
     Ext -->|Bearer Token + JSON-RPC 2.0| MCP
     API --> Agent
-    Agent -->|MCPClient (no bypass path)| MCP
+    Agent -->|"MCPClient, no bypass path"| MCP
     API --> Safety
     MCP --> Safety
     Safety --> Commerce
