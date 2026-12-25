@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: twiggy-genie-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.0-flash
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: ENABLE_ORDER_SIMULATOR
+        value: "true"
+      - key: ORDER_SIM_INTERVAL_SECONDS
+        value: "12"
+      - key: CONFIRMATION_TTL_SECONDS
+        value: "300"
