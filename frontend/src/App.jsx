@@ -95,6 +95,7 @@ export default function App() {
         body: { diet: "veg", allergens: ["peanut"], city, budget: 600, name: "Guest Diner" },
       });
       handleAuth(res.token, res.profile);
+      toast("Guest Demo started (Veg, no peanut). Sign in anytime to save your profile!");
       if (prompt) {
         setPendingPrompt(prompt);
         setView("chat");
@@ -247,6 +248,11 @@ export default function App() {
     );
   }
 
+  const isGuestDemo = Boolean(user?.email?.endsWith("@eval.twiggy.local"));
+  const activeAllergens = user?.allergens || [];
+  const safetyTooltip = `Active safety profile: ${user.diet}${
+    activeAllergens.length ? ` • Blocking: ${activeAllergens.join(", ")}` : " • No allergens blocked"
+  }. Click to edit.`;
   const activeOrderCount = orders.filter((o) => !["DELIVERED", "CANCELLED"].includes(o.status)).length;
   const tabs = [
     { id: "chat", label: "Ask Genie" },
@@ -286,14 +292,29 @@ export default function App() {
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
+          {isGuestDemo && (
+            <button
+              onClick={() => setAuthModal("login")}
+              title="You are browsing in a temporary guest demo session. Click to sign in or create a permanent account."
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-saffron-50 border border-saffron-500/40 text-forest-950 text-xs font-semibold hover:bg-saffron-100 transition"
+            >
+              Guest Demo • <span className="underline">Sign in</span>
+            </button>
+          )}
+
           <button
             onClick={() => setView("profile")}
-            title="Edit diet & allergen guardrails"
+            title={safetyTooltip}
             className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest-50 border border-forest-700/15 text-forest-900 text-xs font-semibold hover:bg-forest-100 transition"
           >
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
             <span className="capitalize">{user.diet}</span>
-            {user.allergens?.length > 0 && <span>• No {user.allergens[0].replace("_", " ")}</span>}
+            {activeAllergens.length > 0 && (
+              <span>
+                • No {activeAllergens[0].replace("_", " ")}
+                {activeAllergens.length > 1 ? ` +${activeAllergens.length - 1}` : ""}
+              </span>
+            )}
           </button>
 
           <button
@@ -358,6 +379,14 @@ export default function App() {
       />
       <MenuModal menuData={menuData} onClose={() => setMenuData(null)} onAddDish={addDish} />
       <ConfirmModal preview={preview} onClose={() => setPreview(null)} onConfirm={confirmOrder} />
+      {authModal && (
+        <AuthModal
+          initialTab={authModal}
+          meta={meta}
+          onClose={() => setAuthModal(null)}
+          onAuth={handleAuth}
+        />
+      )}
       <ToastStack toasts={toasts} />
     </div>
   );
