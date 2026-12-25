@@ -196,6 +196,27 @@ export default function App() {
     }
   };
 
+  const reorderOrder = async (order) => {
+    if (!order?.items?.length) return;
+    try {
+      let lastCart = null;
+      for (let i = 0; i < order.items.length; i++) {
+        const it = order.items[i];
+        const res = await apiFetch("/api/cart/items", {
+          token,
+          method: "POST",
+          body: { dish_id: it.dish_id, quantity: it.quantity, replace_cart: i === 0 },
+        });
+        lastCart = res.cart;
+      }
+      if (lastCart) setCart(lastCart);
+      setCartOpen(true);
+      toast(`Added ${order.items.length} item(s) back to your bag!`, "success");
+    } catch (err) {
+      toast(err.message, "error");
+    }
+  };
+
   if (booting) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-alabaster text-forest-900 font-serif text-lg">
@@ -332,14 +353,19 @@ export default function App() {
           <ChatView
             token={token}
             user={user}
+            cart={cart}
+            orders={orders}
             initialPrompt={pendingPrompt}
             onClearInitialPrompt={() => setPendingPrompt("")}
             liveOrderEvent={liveOrderEvent}
             onCartSync={(c) => (c ? setCart(c) : refreshCart())}
             onOrderSync={refreshOrders}
             onAddDish={addDish}
+            onUpdateQty={updateQty}
+            onClearCart={clearCart}
             onOpenPreview={openPreview}
             onOpenAccount={() => setView("profile")}
+            onOpenOrders={() => setView("orders")}
             toast={toast}
           />
         )}
@@ -347,7 +373,7 @@ export default function App() {
           <ExploreView token={token} meta={meta} userCity={user.city} initialCuisine={initialCuisine} onOpenMenu={openMenu} toast={toast} />
         )}
         {view === "orders" && (
-          <OrdersView orders={orders} onRefresh={refreshOrders} onSimulate={simulateStep} onCancel={cancelOrder} />
+          <OrdersView orders={orders} onRefresh={refreshOrders} onSimulate={simulateStep} onCancel={cancelOrder} onReorder={reorderOrder} />
         )}
         {view === "group" && (
           <GroupOrderView

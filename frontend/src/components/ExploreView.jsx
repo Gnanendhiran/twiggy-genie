@@ -14,6 +14,7 @@ export default function ExploreView({ token, meta, userCity = "Bengaluru", initi
   const [maxPrice, setMaxPrice] = useState("");
   const [maxEta, setMaxEta] = useState("");
   const [spice, setSpice] = useState("");
+  const [sortBy, setSortBy] = useState("rating");
   const [openOnly, setOpenOnly] = useState(true);
 
   const load = async (overrideCuisine) => {
@@ -127,6 +128,11 @@ export default function ExploreView({ token, meta, userCity = "Bengaluru", initi
           <option value="3">Spicy (3+)</option>
           <option value="0-2">Mild (0–2)</option>
         </select>
+        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="px-3 py-2 rounded-xl border border-stoneborder text-xs font-medium bg-white">
+          <option value="rating">Sort: Top rated</option>
+          <option value="eta">Sort: Fastest ETA</option>
+          <option value="price">Sort: Lowest price</option>
+        </select>
         <label className="flex items-center gap-1.5 text-xs font-medium px-2 cursor-pointer text-slate-700">
           <input type="checkbox" checked={openOnly} onChange={(e) => setOpenOnly(e.target.checked)} className="accent-forest-900" /> Open now
         </label>
@@ -146,7 +152,15 @@ export default function ExploreView({ token, meta, userCity = "Bengaluru", initi
         </div>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {restaurants.map((r) => (
+          {[...restaurants]
+            .sort((a, b) =>
+              sortBy === "eta"
+                ? a.estimated_eta_minutes - b.estimated_eta_minutes
+                : sortBy === "price"
+                ? a.min_dish_price - b.min_dish_price
+                : b.rating - a.rating
+            )
+            .map((r) => (
             <button
               key={r.id}
               onClick={() => onOpenMenu(r.id)}

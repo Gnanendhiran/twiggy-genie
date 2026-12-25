@@ -80,6 +80,35 @@ export default function ProfileMcpView({ token, user, meta, onUserUpdate, toast 
         <p className="text-sm text-slate-500 mt-1">These rules apply automatically everywhere you order — on web and from any connected AI assistant.</p>
       </div>
 
+      {/* Live Guardrail KPI Cards */}
+      <div className="grid sm:grid-cols-3 gap-4">
+        <div className="bg-white border border-stoneborder rounded-2xl p-4 shadow-card">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active Diet</div>
+          <div className="font-serif font-bold text-2xl text-forest-950 capitalize mt-1">{user?.diet || diet}</div>
+          <div className="text-xs text-emerald-700 font-medium mt-0.5">Hard-enforced in backend</div>
+        </div>
+        <div className="bg-white border border-stoneborder rounded-2xl p-4 shadow-card">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Allergens Blocked</div>
+          <div className="font-serif font-bold text-2xl text-forest-950 mt-1">{(user?.allergens || []).length}</div>
+          <div className="text-xs text-slate-500 truncate mt-0.5">
+            {(user?.allergens || []).length ? user.allergens.map((a) => a.replace("_", " ")).join(", ") : "None selected"}
+          </div>
+        </div>
+        <div className="bg-white border border-stoneborder rounded-2xl p-4 shadow-card">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Usual Budget</div>
+          <div className="font-serif font-bold text-2xl text-forest-950 mt-1">{user?.budget ? `₹${user.budget}` : "No cap"}</div>
+          <div className="text-xs text-slate-500 mt-0.5">Extra confirm above ₹2,000</div>
+        </div>
+      </div>
+
+      {user?.unknown_allergens?.length > 0 && (
+        <div className="rounded-2xl bg-saffron-50 border border-saffron-500/40 p-4 text-xs text-forest-950">
+          <strong>Action required:</strong> your profile lists unrecognized allergen(s){" "}
+          <strong className="text-chili-600">{user.unknown_allergens.join(", ")}</strong>. Remove them and click{" "}
+          <strong>Save preferences</strong> to resume safe ordering.
+        </div>
+      )}
+
       <form onSubmit={save} className="bg-white border border-stoneborder rounded-3xl p-6 shadow-card space-y-4">
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
@@ -176,7 +205,29 @@ export default function ProfileMcpView({ token, user, meta, onUserUpdate, toast 
               </div>
             </div>
 
-            <pre className="bg-forest-950 text-emerald-50 p-4 rounded-2xl text-[11px] overflow-x-auto font-mono">{mcpConfig}</pre>
+            <div className="space-y-2">
+              <div className="flex justify-between items-center">
+                <span className="text-xs font-semibold text-slate-500">Claude Code CLI one-liner</span>
+                <button
+                  type="button"
+                  onClick={() => copy(`claude mcp add --transport http twiggy-genie ${mcpUrl} --header "Authorization: Bearer ${mcpToken}"`)}
+                  className="text-[11px] font-semibold text-forest-900 hover:underline flex items-center gap-1"
+                >
+                  <Copy className="w-3 h-3" /> Copy CLI command
+                </button>
+              </div>
+              <pre className="bg-forest-950 text-emerald-50 p-4 rounded-2xl text-[11px] overflow-x-auto font-mono">{`claude mcp add --transport http twiggy-genie \\\n  ${mcpUrl} \\\n  --header "Authorization: Bearer ${mcpToken}"`}</pre>
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex justify-between items-center">
+                <span className="text-xs font-semibold text-slate-500">Cursor / Claude Desktop JSON config</span>
+                <button type="button" onClick={() => copy(mcpConfig)} className="text-[11px] font-semibold text-forest-900 hover:underline flex items-center gap-1">
+                  <Copy className="w-3 h-3" /> Copy JSON
+                </button>
+              </div>
+              <pre className="bg-forest-950 text-emerald-50 p-4 rounded-2xl text-[11px] overflow-x-auto font-mono">{mcpConfig}</pre>
+            </div>
 
             <div>
               <div className="flex justify-between items-center mb-2">
